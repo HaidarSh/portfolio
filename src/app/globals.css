@@ -1,26 +1,308 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "lenis/dist/lenis.css";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-void: #070708;
+  --color-ink: #0c0c0e;
+  --color-elevated: #121214;
+  --color-line: rgba(244, 239, 230, 0.1);
+  --color-line-strong: rgba(244, 239, 230, 0.18);
+  --color-ivory: #f3eee6;
+  --color-ivory-dim: #cfc8bb;
+  --color-stone: #8f877b;
+  --color-gold: #c9a36a;
+  --color-gold-soft: rgba(201, 163, 106, 0.16);
+  --font-sans: var(--font-geist);
+  --font-display: var(--font-instrument);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: dark;
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  background: var(--color-void);
+  scroll-behavior: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  background: var(--color-void);
+  color: var(--color-ivory);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-void);
+}
+
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  cursor: none;
+}
+
+@media (pointer: coarse) {
+  button,
+  a,
+  input,
+  textarea,
+  select,
+  body {
+    cursor: auto;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), "Times New Roman", serif;
+  font-weight: 400;
+}
+
+.display-title {
+  font-family: var(--font-display), "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 0.86;
+}
+
+.eyebrow {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-stone);
+}
+
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.vignette {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+.aurora {
+  position: absolute;
+  inset: -20% -10% auto;
+  height: 80vh;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(201, 163, 106, 0.22), transparent 42%),
+    radial-gradient(ellipse at 80% 10%, rgba(184, 115, 74, 0.16), transparent 38%),
+    radial-gradient(ellipse at 50% 80%, rgba(122, 140, 163, 0.12), transparent 45%);
+  filter: blur(30px);
+  animation: aurora 18s ease-in-out infinite alternate;
+}
+
+@keyframes aurora {
+  from {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, 2%, 0) scale(1.08);
+  }
+}
+
+.rule {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, var(--color-line-strong), transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 42s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(243, 238, 230, 0.55);
+}
+
+.link-fade {
+  transition: color 0.35s ease;
+}
+
+.link-fade:hover {
+  color: var(--color-gold);
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.35rem;
+  height: 1px;
+  width: 0;
+  background: var(--color-gold);
+  transition: width 0.35s ease;
+}
+
+.nav-link:hover::after,
+.nav-link[data-active="true"]::after {
+  width: 100%;
+}
+
+.btn-solid,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.8rem 1.55rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition:
+    background 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.btn-solid {
+  background: var(--color-ivory);
+  color: var(--color-void);
+}
+
+.btn-solid:hover {
+  background: var(--color-gold);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  border: 1px solid var(--color-line);
+  color: var(--color-ivory);
+}
+
+.btn-ghost:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  transform: translateY(-1px);
+}
+
+.portrait-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(243, 238, 230, 0.14) 48%, transparent 62%);
+  transform: translateX(-120%);
+  transition: transform 0.9s ease;
+}
+
+.group:hover .portrait-shine::after,
+.portrait-shine:hover::after {
+  transform: translateX(120%);
+}
+
+.scroll-cue {
+  animation: cue 2.2s ease-in-out infinite;
+}
+
+@keyframes cue {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 1;
+  }
+}
+
+.cover-zoom {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .cover-zoom {
+  transform: scale(1.06);
+}
+
+.admin-input,
+.admin-textarea,
+.admin-select {
+  width: 100%;
+  border-radius: 0.9rem;
+  border: 1px solid var(--color-line);
+  background: rgba(7, 7, 8, 0.55);
+  padding: 0.85rem 1rem;
+  color: var(--color-ivory);
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+
+.admin-input:focus,
+.admin-textarea:focus,
+.admin-select:focus {
+  border-color: rgba(201, 163, 106, 0.55);
+}
+
+.admin-textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2926;
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora,
+  .marquee-track,
+  .scroll-cue {
+    animation: none;
+  }
 }

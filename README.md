@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Haidar Sh. — Atelier
 
-## Getting Started
+A cinematic full-stack portfolio with a private studio (CMS) so new work can go live without touching code.
 
-First, run the development server:
+## Deploy for free (Vercel)
+
+This project is set up for **Vercel Hobby** (the free plan):
+
+- PostgreSQL on [Neon](https://console.neon.tech) (free)
+- Image uploads on [Vercel Blob](https://vercel.com/docs/storage/vercel-blob) (free allowance)
+
+If you have never deployed a site before, follow **[DEPLOY.md](./DEPLOY.md)** from top to bottom. It is written as click-by-click steps.
+
+## Local setup (after Neon exists)
 
 ```bash
+cp .env.example .env
+# paste DATABASE_URL and DIRECT_URL from Neon
+# set ADMIN_PASSWORD and AUTH_SECRET
+npm install
+npm run db:setup
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://127.0.0.1:3000](http://127.0.0.1:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Studio: [http://127.0.0.1:3000/admin](http://127.0.0.1:3000/admin)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Default login (change in `.env` then re-run `npm run db:seed`):
 
-## Learn More
+- email: `admin@local`
+- password: `Atelier2026!`
 
-To learn more about Next.js, take a look at the following resources:
+Use the **same** Neon database locally and on Vercel so you do not maintain two copies.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Adding projects later
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Use either path:
 
-## Deploy on Vercel
+1. **Studio UI** — `/admin/projects/new`
+   - Title, slug, year, role, client, category
+   - Summary, long description, challenge / approach / outcome
+   - Cover image, gallery, accent color, tags
+   - Featured (home) and published (public) toggles
+2. **API** — `POST /api/admin/projects` with the same JSON (must be signed in)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Drafts stay off the public site until `published` is on.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+On the live site, upload photos in Studio **after** Vercel Blob is connected. Keep files under **4MB** (free-plan request limit).
+
+## Stack
+
+Next.js 16, React 19, Tailwind CSS 4, Prisma 6, PostgreSQL (Neon), Vercel Blob, Motion, Lenis.
