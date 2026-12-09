@@ -49,7 +49,7 @@ model Project {
   liveUrl     String?
   repoUrl     String?
   coverImage  String?
-  coverAccent String   @default("#c9a36a")
+  coverAccent String   @default("#4f8cff")
   gallery     String   @default("[]")
   tags        String   @default("[]")
   featured    Boolean  @default(false)

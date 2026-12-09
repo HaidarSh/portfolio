@@ -14,12 +14,14 @@ export function Reveal({
   delay?: number;
 }) {
   return (
+    // data-reveal: globals.css shows the content immediately for visitors who prefer reduced motion.
     <motion.div
+      data-reveal
       className={cn(className)}
-      initial={{ opacity: 0, y: 28 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>

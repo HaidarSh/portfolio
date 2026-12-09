@@ -31,20 +31,20 @@ export function MessageList({ messages }: { messages: Message[] }) {
   }
 
   if (!messages.length) {
-    return <p className="text-ivory-dim">No inquiries yet.</p>;
+    return <p className="text-muted">No inquiries yet.</p>;
   }
 
   return (
     <div className="space-y-4">
       {messages.map((message) => (
-        <article key={message.id} className="rounded-[1.4rem] border border-line p-6">
+        <article key={message.id} className="rounded-xl border border-line p-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <p className="font-display text-2xl">{message.name}</p>
-              <a href={`mailto:${message.email}`} className="text-gold">
+              <a href={`mailto:${message.email}`} className="text-accent">
                 {message.email}
               </a>
-              <p className="mt-1 text-sm text-stone">
+              <p className="mt-1 text-sm text-subtle">
                 {formatDate(message.createdAt)}
                 {message.subject ? ` · ${message.subject}` : ""}
                 {message.read ? "" : " · New"}
@@ -59,7 +59,7 @@ export function MessageList({ messages }: { messages: Message[] }) {
               </button>
             </div>
           </div>
-          <p className="mt-5 whitespace-pre-line text-ivory-dim">{message.body}</p>
+          <p className="mt-5 whitespace-pre-line text-muted">{message.body}</p>
         </article>
       ))}
     </div>

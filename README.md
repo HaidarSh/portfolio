@@ -17,16 +17,16 @@ If you have never deployed a site before, follow **[DEPLOY.md](./DEPLOY.md)** fr
 cp .env.example .env
 # paste DATABASE_URL and DIRECT_URL from Neon
 # set ADMIN_PASSWORD and AUTH_SECRET
-npm install
-npm run db:setup
-npm run dev
+pnpm install
+pnpm db:setup
+pnpm dev
 ```
 
 Open [http://127.0.0.1:3000](http://127.0.0.1:3000).
 
 Studio: [http://127.0.0.1:3000/admin](http://127.0.0.1:3000/admin)
 
-Default login (change in `.env` then re-run `npm run db:seed`):
+Default login (change in `.env` then re-run `pnpm db:seed`):
 
 - email: `admin@local`
 - password: `Atelier2026!`

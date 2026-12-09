@@ -47,7 +47,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={loading}
-        className="w-full rounded-full bg-ivory py-3 text-sm tracking-[0.18em] text-void uppercase hover:bg-gold disabled:opacity-60"
+        className="w-full rounded-full bg-fg py-3 text-sm tracking-[0.18em] text-bg uppercase hover:bg-accent disabled:opacity-60"
       >
         {loading ? "Entering" : "Enter studio"}
       </button>

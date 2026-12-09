@@ -1,6 +1,10 @@
 import { hashSeed } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 
+/**
+ * Generated cover for projects without an image: a blueprint grid with a small
+ * node graph seeded from the title, so each project gets a stable, distinct cover.
+ */
 export function CoverArt({
   title,
   accent,
@@ -11,59 +15,58 @@ export function CoverArt({
   className?: string;
 }) {
   const seed = hashSeed(title);
-  const shapes = Array.from({ length: 6 }, (_, index) => {
-    const n = seed + index * 97;
+  const nodes = Array.from({ length: 7 }, (_, index) => {
+    const n = seed + index * 131;
     return {
-      x: 8 + (n % 78),
-      y: 10 + ((n * 3) % 72),
-      r: 18 + (n % 42),
-      opacity: 0.18 + ((n % 40) / 100),
-      rotate: n % 360,
+      x: 52 + ((n * 7) % 42),
+      // Kept in the middle band so wide covers (which crop top and bottom) still show every node.
+      y: 32 + ((n * 13) % 36),
+      r: 0.9 + (n % 3) * 0.5,
     };
   });
 
   return (
-    <div className={cn("relative isolate overflow-hidden bg-ink", className)}>
+    <div className={cn("relative isolate overflow-hidden bg-panel", className)}>
       <div
         className="cover-zoom absolute inset-0"
         style={{
-          background: `radial-gradient(circle at 20% 20%, ${accent}55, transparent 36%), radial-gradient(circle at 80% 70%, ${accent}22, #070708 62%)`,
+          backgroundImage: `radial-gradient(circle at 78% 40%, ${accent}2e, transparent 55%), linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)`,
+          backgroundSize: "100% 100%, 32px 32px, 32px 32px",
         }}
       />
-      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-        {shapes.map((shape, index) => (
-          <g key={index} transform={`rotate(${shape.rotate} 50 50)`}>
-            <circle
-              cx={shape.x}
-              cy={shape.y}
-              r={shape.r / 4}
-              fill="none"
+      <svg
+        className="cover-zoom absolute inset-0 h-full w-full"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden
+      >
+        {nodes.slice(1).map((node, index) => {
+          const from = nodes[index];
+          return (
+            <line
+              key={`l-${index}`}
+              x1={from.x}
+              y1={from.y}
+              x2={node.x}
+              y2={node.y}
               stroke={accent}
-              strokeWidth="0.35"
-              opacity={shape.opacity}
+              strokeWidth="0.25"
+              opacity="0.55"
             />
-            <rect
-              x={shape.x / 2}
-              y={shape.y / 3}
-              width={18 + (index % 3) * 8}
-              height={0.35}
-              fill={accent}
-              opacity={0.45}
-            />
+          );
+        })}
+        {nodes.map((node, index) => (
+          <g key={`n-${index}`}>
+            <circle cx={node.x} cy={node.y} r={node.r * 2.2} fill={accent} opacity="0.08" />
+            <circle cx={node.x} cy={node.y} r={node.r} fill="#0a0b0d" stroke={accent} strokeWidth="0.35" />
           </g>
         ))}
-        <text
-          x="8"
-          y="88"
-          fill={accent}
-          fontSize="7"
-          fontFamily="serif"
-          opacity="0.7"
-        >
-          {title.slice(0, 18)}
-        </text>
       </svg>
-      <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,7,8,0.55),transparent_45%)]" />
+      <div className="absolute bottom-0 left-0 p-5 md:p-7">
+        <p className="font-mono text-[0.6875rem] text-subtle">
+          <span style={{ color: accent }}>●</span> {title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
+        </p>
+      </div>
     </div>
   );
 }

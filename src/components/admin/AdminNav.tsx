@@ -27,7 +27,7 @@ export function AdminNav() {
         <Link href="/" className="font-display text-2xl">
           Atelier
         </Link>
-        <p className="mt-1 text-xs tracking-[0.18em] text-stone uppercase">Private studio</p>
+        <p className="mt-1 text-xs tracking-[0.18em] text-subtle uppercase">Private studio</p>
         <nav className="mt-10 flex flex-col gap-3">
           {links.map((link) => (
             <Link
@@ -36,8 +36,8 @@ export function AdminNav() {
               className={cn(
                 "text-sm tracking-[0.12em] uppercase",
                 pathname === link.href || (link.href !== "/admin" && pathname.startsWith(link.href))
-                  ? "text-gold"
-                  : "text-stone hover:text-ivory",
+                  ? "text-accent"
+                  : "text-subtle hover:text-fg",
               )}
             >
               {link.label}
@@ -45,7 +45,7 @@ export function AdminNav() {
           ))}
         </nav>
       </div>
-      <button type="button" onClick={logout} className="mt-8 text-left text-xs tracking-[0.18em] text-stone uppercase hover:text-ivory">
+      <button type="button" onClick={logout} className="mt-8 text-left text-xs tracking-[0.18em] text-subtle uppercase hover:text-fg">
         Sign out
       </button>
     </aside>

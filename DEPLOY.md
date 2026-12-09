@@ -101,9 +101,9 @@ DIRECT_URL="paste-the-DIRECT-url-here"
 Then in the project folder run:
 
 ```bash
-npm install
-npm run db:setup
-npm run dev
+pnpm install
+pnpm db:setup
+pnpm dev
 ```
 
 Open [http://127.0.0.1:3000](http://127.0.0.1:3000). The site should load with your projects.
@@ -119,7 +119,7 @@ If `db:setup` errors:
 - Both `DATABASE_URL` and `DIRECT_URL` must be set
 - Copy the string again from Neon; do not add extra quotes inside the quotes
 
-Your old local file `prisma/dev.db` is no longer used. `npm run db:setup` puts the same starter content into Neon. You will re-upload your photo after Blob is connected (step 8).
+Your old local file `prisma/dev.db` is no longer used. `pnpm db:setup` puts the same starter content into Neon. You will re-upload your photo after Blob is connected (step 8).
 
 ---
 
@@ -165,7 +165,7 @@ https://portfolio-abc123.vercel.app
 4. Save
 5. Go to **Deployments** → latest deployment → **⋯** → **Redeploy** → confirm
 
-Also update `NEXT_PUBLIC_SITE_URL` in your local `.env` if you want sitemap/contact links to match production. For local `npm run dev`, `http://localhost:3000` is still correct.
+Also update `NEXT_PUBLIC_SITE_URL` in your local `.env` if you want sitemap/contact links to match production. For local `pnpm dev`, `http://localhost:3000` is still correct.
 
 ---
 
@@ -210,10 +210,16 @@ Visit:
 If the homepage is empty, the database was created but not seeded. On your computer, with Neon URLs in `.env`, run:
 
 ```bash
-npm run db:seed
+pnpm db:seed
 ```
 
 That command is safe if projects already exist: it updates admin + profile and does **not** wipe your work.
+
+To **replace** all projects, experience, skills, and services with the content in `prisma/seed.ts` (this deletes edits made in `/admin`, including project cover images; the profile photo is kept):
+
+```bash
+SEED_RESET=1 pnpm db:seed
+```
 
 ---
 
@@ -223,8 +229,8 @@ That command is safe if projects already exist: it updates admin + profile and d
 | --- | --- |
 | Change text / add a project | Log into live `/admin` and edit. No code needed |
 | Change the design / code | Edit on your computer → `git add` → `git commit` → `git push`. Vercel deploys automatically |
-| See the site on your computer | `npm run dev` (`.env` still points at Neon) |
-| Change the admin password | Change `ADMIN_PASSWORD` in `.env` **and** in Vercel env vars, then run `npm run db:seed` and **Redeploy** |
+| See the site on your computer | `pnpm dev` (`.env` still points at Neon) |
+| Change the admin password | Change `ADMIN_PASSWORD` in `.env` **and** in Vercel env vars, then run `pnpm db:seed` and **Redeploy** |
 
 ---
 
@@ -245,7 +251,7 @@ Those two Vercel env vars are missing or still look like `file:./dev.db`. Paste 
 Use the Neon URL with `sslmode=require`. Try the **direct** URL in both `DATABASE_URL` and `DIRECT_URL` once, redeploy, then switch `DATABASE_URL` back to pooled if Neon gave you one.
 
 **Site deploys but `/admin` login fails**  
-`AUTH_SECRET` or `ADMIN_PASSWORD` on Vercel does not match what you seeded. Copy from `.env`, save env vars, run `npm run db:seed`, redeploy.
+`AUTH_SECRET` or `ADMIN_PASSWORD` on Vercel does not match what you seeded. Copy from `.env`, save env vars, run `pnpm db:seed`, redeploy.
 
 **Photos upload then disappear**  
 Blob is not connected, or you uploaded only on localhost without a blob token. Connect Blob, redeploy, upload again on the **live** `/admin`.

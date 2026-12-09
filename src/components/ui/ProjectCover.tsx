@@ -15,7 +15,7 @@ export function ProjectCover({
 }) {
   if (image) {
     return (
-      <div className={cn("relative overflow-hidden bg-ink", className)}>
+      <div className={cn("relative overflow-hidden bg-panel", className)}>
         <Image
           src={image}
           alt={title}

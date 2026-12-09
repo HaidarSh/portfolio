@@ -1,0 +1,7 @@
+# pnpm blocks dependency install scripts unless they are approved here.
+# Prisma needs its scripts to download engines and generate the client; esbuild needs its binary.
+allowBuilds:
+  '@prisma/client': true
+  '@prisma/engines': true
+  esbuild: true
+  prisma: true

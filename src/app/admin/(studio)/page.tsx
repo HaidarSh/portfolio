@@ -14,7 +14,7 @@ export default async function AdminHome() {
     <main>
       <p className="eyebrow mb-3">Overview</p>
       <h1 className="font-display text-5xl">Studio</h1>
-      <p className="mt-4 max-w-xl text-ivory-dim">
+      <p className="mt-4 max-w-xl text-muted">
         This is the control room. When you have real projects, add them here — they appear on the public site immediately.
       </p>
       <div className="mt-12 grid gap-4 md:grid-cols-3">
@@ -23,7 +23,7 @@ export default async function AdminHome() {
           { label: "Messages", value: messages, href: "/admin/messages" as const },
           { label: "Unread", value: unread, href: "/admin/messages" as const },
         ].map((card) => (
-          <Link key={card.label} href={card.href} className="rounded-[1.4rem] border border-line p-8 hover:border-gold">
+          <Link key={card.label} href={card.href} className="rounded-xl border border-line p-8 hover:border-accent">
             <p className="eyebrow">{card.label}</p>
             <p className="mt-4 font-display text-5xl">{card.value}</p>
           </Link>
@@ -31,7 +31,7 @@ export default async function AdminHome() {
       </div>
       <Link
         href="/admin/projects/new"
-        className="mt-10 inline-flex rounded-full bg-ivory px-6 py-3 text-sm tracking-[0.16em] text-void uppercase"
+        className="mt-10 inline-flex rounded-full bg-fg px-6 py-3 text-sm tracking-[0.16em] text-bg uppercase"
       >
         Add a project
       </Link>

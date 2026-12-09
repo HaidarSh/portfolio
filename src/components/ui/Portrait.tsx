@@ -13,21 +13,16 @@ export function Portrait({
   priority?: boolean;
 }) {
   return (
-    <div
-      className={cn(
-        "portrait-shine group relative overflow-hidden bg-elevated ring-1 ring-gold/35",
-        className,
-      )}
-    >
+    <div className={cn("relative overflow-hidden border border-line bg-surface", className)}>
       <Image
         src={src}
         alt={alt}
         fill
         priority={priority}
-        className="object-cover transition duration-700 group-hover:scale-105"
+        className="object-cover"
         sizes="(max-width: 768px) 70vw, 360px"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-void/50 via-transparent to-ivory/5" />
+      <div className="absolute inset-0 bg-gradient-to-t from-bg/40 via-transparent to-transparent" />
     </div>
   );
 }

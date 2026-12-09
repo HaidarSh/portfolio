@@ -5,20 +5,31 @@ export function Footer({ profile }: { profile: Profile | null }) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden border-t border-line">
-      <div className="pointer-events-none absolute -bottom-24 left-1/2 h-64 w-[70%] -translate-x-1/2 rounded-full bg-gold/10 blur-3xl" />
-      <div className="relative mx-auto max-w-[1600px] px-5 py-16 md:px-10 md:py-24">
-        <p className="eyebrow mb-8">Next chapter</p>
-        <Link
-          href="/contact"
-          className="display-title block text-[18vw] leading-[0.8] text-ivory transition hover:text-gold md:text-[11vw]"
-        >
-          Let&apos;s talk
-        </Link>
-        <div className="mt-16 grid gap-8 border-t border-line pt-8 text-sm text-stone md:grid-cols-4">
+    <footer className="mt-auto border-t border-line">
+      <div className="mx-auto max-w-[1200px] px-5 py-16 md:px-8">
+        <div className="card relative flex flex-col gap-6 overflow-hidden p-8 md:flex-row md:items-center md:justify-between md:p-10">
+          <div className="glow -top-80 -right-40" />
+          <div className="relative">
+            <p className="code-label mb-3">next step</p>
+            <h2 className="font-display text-2xl md:text-3xl">Have a project or a role in mind?</h2>
+            <p className="mt-2 text-muted">{profile?.availability}</p>
+          </div>
+          <div className="relative flex flex-wrap gap-3">
+            <Link href="/contact" className="btn-solid">
+              Get in touch
+            </Link>
+            {profile?.resumeUrl ? (
+              <a href={profile.resumeUrl} className="btn-ghost" target="_blank" rel="noreferrer">
+                Download CV
+              </a>
+            ) : null}
+          </div>
+        </div>
+
+        <div className="mt-12 grid gap-8 text-sm text-subtle md:grid-cols-4">
           <div>
-            <p className="text-ivory">{profile?.name ?? "Haidar Shokor"}</p>
-            <p>{profile?.role}</p>
+            <p className="font-medium text-fg">{profile?.name ?? "Haidar Shokor"}</p>
+            <p className="mt-1">{profile?.role}</p>
           </div>
           <div className="flex flex-col gap-2">
             <Link href="/work" className="link-fade">
@@ -48,8 +59,8 @@ export function Footer({ profile }: { profile: Profile | null }) {
               </a>
             ) : null}
           </div>
-          <p className="md:text-right">
-            © {year} {profile?.name ?? "Atelier"} · All rights reserved
+          <p className="font-mono text-xs md:text-right">
+            © {year} {profile?.name ?? "Haidar Shokor"}
           </p>
         </div>
       </div>

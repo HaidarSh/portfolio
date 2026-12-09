@@ -67,14 +67,14 @@ export function ProfileForm({ profile }: { profile: Profile }) {
             <img src={photoUrl} alt="Profile preview" className="h-36 w-28 rounded-2xl object-cover" />
             <button
               type="button"
-              className="text-xs uppercase tracking-[0.16em] text-stone hover:text-ivory"
+              className="text-xs uppercase tracking-[0.16em] text-subtle hover:text-fg"
               onClick={() => setPhotoUrl("")}
             >
               Remove
             </button>
           </div>
         ) : (
-          <p className="mt-2 text-sm text-stone">JPEG, PNG, or WebP. Shown on the home and about pages.</p>
+          <p className="mt-2 text-sm text-subtle">JPEG, PNG, or WebP. Shown on the home and about pages.</p>
         )}
       </label>
       {(
@@ -116,10 +116,10 @@ export function ProfileForm({ profile }: { profile: Profile }) {
         <textarea name="longBio" className="admin-textarea min-h-48" defaultValue={profile.longBio} />
       </label>
       <div className="md:col-span-2 flex items-center gap-4">
-        <button type="submit" className="rounded-full bg-ivory px-6 py-3 text-sm tracking-[0.16em] text-void uppercase">
+        <button type="submit" className="rounded-full bg-fg px-6 py-3 text-sm tracking-[0.16em] text-bg uppercase">
           Save identity
         </button>
-        {status ? <p className="text-gold">{status}</p> : null}
+        {status ? <p className="text-accent">{status}</p> : null}
         {error ? <p className="text-red-300">{error}</p> : null}
       </div>
     </form>

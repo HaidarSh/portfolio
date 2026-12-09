@@ -53,7 +53,7 @@ export function ProjectForm({ project }: Props) {
       liveUrl: String(form.get("liveUrl") ?? ""),
       repoUrl: String(form.get("repoUrl") ?? ""),
       coverImage,
-      coverAccent: String(form.get("coverAccent") ?? "#c9a36a"),
+      coverAccent: String(form.get("coverAccent") ?? "#4f8cff"),
       gallery,
       tags,
       featured: form.get("featured") === "on",
@@ -120,7 +120,7 @@ export function ProjectForm({ project }: Props) {
         </label>
         <label className="block">
           <span className="eyebrow mb-2 block">Accent</span>
-          <input name="coverAccent" type="color" className="h-12 w-full rounded-2xl border border-line bg-transparent p-1" defaultValue={project?.coverAccent ?? "#c9a36a"} />
+          <input name="coverAccent" type="color" className="h-12 w-full rounded-2xl border border-line bg-transparent p-1" defaultValue={project?.coverAccent ?? "#4f8cff"} />
         </label>
       </div>
 
@@ -183,7 +183,7 @@ export function ProjectForm({ project }: Props) {
             // eslint-disable-next-line @next/next/no-img-element
             <img src={coverImage} alt="" className="mt-3 h-32 rounded-2xl object-cover" />
           ) : (
-            <p className="mt-2 text-sm text-stone">Leave empty to keep the generative cover.</p>
+            <p className="mt-2 text-sm text-subtle">Leave empty to keep the generative cover.</p>
           )}
         </label>
         <label className="block">
@@ -238,7 +238,7 @@ export function ProjectForm({ project }: Props) {
       <button
         type="submit"
         disabled={saving}
-        className="rounded-full bg-ivory px-8 py-3 text-sm tracking-[0.16em] text-void uppercase hover:bg-gold disabled:opacity-60"
+        className="rounded-full bg-fg px-8 py-3 text-sm tracking-[0.16em] text-bg uppercase hover:bg-accent disabled:opacity-60"
       >
         {saving ? "Saving" : project ? "Update project" : "Publish project"}
       </button>

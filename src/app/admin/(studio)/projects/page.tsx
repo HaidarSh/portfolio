@@ -19,7 +19,7 @@ export default async function AdminProjectsPage() {
         </div>
         <Link
           href="/admin/projects/new"
-          className="rounded-full bg-ivory px-5 py-3 text-xs tracking-[0.16em] text-void uppercase"
+          className="rounded-full bg-fg px-5 py-3 text-xs tracking-[0.16em] text-bg uppercase"
         >
           New project
         </Link>
@@ -27,7 +27,7 @@ export default async function AdminProjectsPage() {
       {projects.length ? (
         <ProjectTable projects={projects.map(serializeProject)} />
       ) : (
-        <p className="text-ivory-dim">No projects yet. Add the first one.</p>
+        <p className="text-muted">No projects yet. Add the first one.</p>
       )}
     </main>
   );

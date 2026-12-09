@@ -8,19 +8,19 @@ const profile = {
   firstName: "Haidar",
   lastName: "Shokor",
   role: "Software Engineer · Full Stack Developer",
-  tagline: "Backend engineering, AI integration, and production-ready software.",
-  bio: "Software Engineer with experience developing scalable full-stack applications using Laravel, Next.js, JavaScript, PostgreSQL, and Docker. Passionate about backend engineering, AI integration, and building secure, production-ready software solutions.",
+  tagline: "Multi-tenant SaaS, ERP systems, and blockchain-backed integrity, built to run in production.",
+  bio: "Software Engineer building production multi-tenant SaaS and ERP platforms with Laravel, Next.js, PostgreSQL, and Docker. Passionate about backend engineering, blockchain, and secure, production-ready software.",
   longBio:
-    "I design and ship full-stack systems with Laravel and Next.js — secure REST APIs, PostgreSQL architectures, and Dockerized deployments that hold up in production.\n\nRecent work includes a multi-tenant SaaS platform, an offline AI task manager running a local LLM, e-commerce, on-chain charity infrastructure, and a Linux Active Directory environment.",
+    "I design and ship full-stack systems: tenant-isolated Laravel backends, Next.js interfaces in English and Arabic with full RTL support, PostgreSQL and Redis data layers, and Dockerized CI/CD pipelines.\n\nMy Master's in Management Information Systems focused on blockchain-based invoice integrity for ERP systems. I built it into a production ERP, sealing posted invoices off-chain and anchoring their Merkle roots on Ethereum so auditors, tax authorities, and financiers can verify them independently.",
   email: "haidarshokor2@gmail.com",
-  phone: "",
+  phone: "+961 76 709 906",
   location: "Lebanon",
-  availability: "Open for select collaborations",
+  availability: "Available for freelance & full-time roles",
   github: "https://github.com/HaidarSh",
   linkedin: "https://www.linkedin.com/in/haidarkhalilshokor",
   twitter: "",
   website: "",
-  resumeUrl: "",
+  resumeUrl: "/HaidarShokor_CV.pdf",
   yearsExperience: 2,
 };
 
@@ -41,9 +41,13 @@ async function main() {
     create: { id: "main", ...profile, photoUrl: "" },
   });
 
+  // Content is only written to an empty database, so edits made in /admin are never overwritten.
+  // To replace all content with this file, run: SEED_RESET=1 npm run db:seed
+  const reset = process.env.SEED_RESET === "1";
   const existingProjects = await prisma.project.count();
-  if (existingProjects > 0) {
+  if (existingProjects > 0 && !reset) {
     console.log("Database already has projects. Skipping content seed (admin + profile updated only).");
+    console.log("To replace content with the seed, run: SEED_RESET=1 npm run db:seed");
     console.log(`Admin login: ${email}`);
     return;
   }
@@ -63,19 +67,28 @@ async function main() {
       { name: "Tailwind CSS", group: "Frameworks", sortOrder: 4 },
       { name: "PostgreSQL", group: "Databases", sortOrder: 1 },
       { name: "MySQL", group: "Databases", sortOrder: 2 },
+      { name: "Redis", group: "Databases", sortOrder: 3 },
+      { name: "Ethereum", group: "Blockchain", sortOrder: 1 },
+      { name: "Solidity", group: "Blockchain", sortOrder: 2 },
+      { name: "Foundry", group: "Blockchain", sortOrder: 3 },
+      { name: "Ethers.js", group: "Blockchain", sortOrder: 4 },
+      { name: "EIP-712", group: "Blockchain", sortOrder: 5 },
+      { name: "Safe{Wallet}", group: "Blockchain", sortOrder: 6 },
       { name: "LocalAI", group: "AI", sortOrder: 1 },
       { name: "llama.cpp", group: "AI", sortOrder: 2 },
       { name: "TinyLlama", group: "AI", sortOrder: 3 },
       { name: "Prompt engineering", group: "AI", sortOrder: 4 },
       { name: "Docker", group: "DevOps", sortOrder: 1 },
       { name: "Git & GitHub", group: "DevOps", sortOrder: 2 },
-      { name: "CI/CD", group: "DevOps", sortOrder: 3 },
-      { name: "Linux", group: "DevOps", sortOrder: 4 },
-      { name: "Postman", group: "DevOps", sortOrder: 5 },
+      { name: "GitHub Actions", group: "DevOps", sortOrder: 3 },
+      { name: "CI/CD", group: "DevOps", sortOrder: 4 },
+      { name: "Linux", group: "DevOps", sortOrder: 5 },
+      { name: "Postman", group: "DevOps", sortOrder: 6 },
       { name: "REST APIs", group: "Concepts", sortOrder: 1 },
       { name: "System architecture", group: "Concepts", sortOrder: 2 },
       { name: "Authentication & RBAC", group: "Concepts", sortOrder: 3 },
-      { name: "Multi-tenant architecture", group: "Concepts", sortOrder: 4 },
+      { name: "Multi-tenancy", group: "Concepts", sortOrder: 4 },
+      { name: "Merkle trees", group: "Concepts", sortOrder: 5 },
       { name: "Arabic — Native", group: "Spoken", sortOrder: 1 },
       { name: "English — Professional", group: "Spoken", sortOrder: 2 },
     ],
@@ -85,13 +98,22 @@ async function main() {
   await prisma.experience.createMany({
     data: [
       {
-        company: "Brain Solution",
+        company: "Freelance · Remote",
         role: "Full Stack Developer",
-        period: "March 2025 — Present",
+        period: "Jul 2026 — Present",
+        location: "Remote",
+        description:
+          "Building MEA Solutions, a multi-tenant ERP (Inventory, CRM, Accounting, POS) serving 50+ isolated tenant environments. Standardized backend patterns across 150+ core API endpoints, enforced tenant isolation with stancl/tenancy, designed bilingual English/Arabic interfaces with full RTL support, and containerized services with Docker and automated CI/CD.",
+        sortOrder: 1,
+      },
+      {
+        company: "Brain Solutions · Hybrid",
+        role: "Full Stack Developer",
+        period: "Mar 2025 — Apr 2026",
         location: "Lebanon",
         description:
-          "Develop and maintain production web applications with Laravel and Next.js. Design secure REST APIs, optimize PostgreSQL schemas for business systems, and containerize apps with Docker for development and deployment.",
-        sortOrder: 1,
+          "Architected BinBotHub, a modular business management SaaS with per-tenant module activation. Secured the platform with tenant isolation, RBAC, Sanctum authentication, and audit logging; delivered appointment scheduling with Redis-cached slot checks; built React dashboards with Arabic/English localization; and cut deployment time to under 7 minutes with Docker-based GitHub Actions pipelines.",
+        sortOrder: 2,
       },
     ],
   });
@@ -101,30 +123,30 @@ async function main() {
     data: [
       {
         indexLabel: "01",
-        title: "Full-stack products",
+        title: "SaaS & ERP platforms",
         description:
-          "Laravel and Next.js applications with the APIs, schemas, and Docker setup required to ship and keep shipping.",
+          "Multi-tenant Laravel and Next.js products: inventory, CRM, accounting, POS, and scheduling, with isolated tenants and per-tenant modules.",
         sortOrder: 1,
       },
       {
         indexLabel: "02",
-        title: "Backend & platforms",
+        title: "Backend & security",
         description:
-          "Secure REST APIs, RBAC, multi-tenant architecture, and PostgreSQL designed for real organizations.",
+          "Consistent REST APIs, RBAC, Sanctum authentication, audit logging, PostgreSQL and Redis, shipped through Docker and CI/CD.",
         sortOrder: 2,
       },
       {
         indexLabel: "03",
-        title: "AI integration",
+        title: "Blockchain integrity",
         description:
-          "Local LLM systems — planning, summarization, chat, and code generation — without sending data to the cloud.",
+          "Solidity smart contracts, EIP-712 signatures, and Safe{Wallet} multi-sig approvals that make business records independently verifiable.",
         sortOrder: 3,
       },
       {
         indexLabel: "04",
-        title: "Infrastructure",
+        title: "AI integration",
         description:
-          "Linux, Docker, CI/CD, and identity environments — including Samba Active Directory, LDAP, and Kerberos.",
+          "Local LLM systems for planning, summarization, chat, and code generation, without sending data to the cloud.",
         sortOrder: 4,
       },
     ],
@@ -136,32 +158,88 @@ async function main() {
   await prisma.project.createMany({
     data: [
       {
-        slug: "binbot",
-        title: "BinBot",
-        subtitle: "A production-ready multi-tenant SaaS platform for multiple organizations.",
-        year: "2026",
-        role: "Full Stack Developer",
-        client: "Brain Solution",
-        category: "SaaS",
+        slug: "blockchain-invoice-integrity",
+        title: "Blockchain Invoice Integrity",
+        subtitle: "A blockchain integrity layer that makes ERP invoices independently verifiable.",
+        year: "2025 — 2026",
+        role: "Researcher & Full Stack Developer",
+        client: "Master's thesis · Lebanese University",
+        category: "Blockchain",
         summary:
-          "Multi-tenant SaaS with RBAC, subscriptions, scheduling, reporting, and analytics — built to run as a real product, not a demo.",
+          "Posted invoices are sealed off-chain and anchored on Ethereum as salted Merkle roots, approved by both parties from their own wallets, and verifiable by auditors without the ERP.",
         description:
-          "BinBot is a multi-tenant platform that serves multiple organizations from one codebase. Tenants get isolated operations; operators get subscriptions, schedules, reports, and analytics in one system.\n\nThe stack is Laravel, Next.js, JavaScript, PostgreSQL, Docker, and CI/CD — with REST APIs designed to stay coherent as the product grows.",
+          "My Master's thesis, Blockchain-Based Multi-Party Invoice Verification Framework for ERP Systems, built into the MEA Solutions ERP.\n\nEach posted invoice is sealed off-chain, and only a salted SHA-256 Merkle root is registered in an Ethereum smart contract. Supplier and buyer approve in order from their own wallets, using EIP-712 typed signatures or Safe{Wallet} multi-signature approvals for companies with several signers.",
         challenge:
-          "Supporting many organizations without collapsing into a tangle of permissions, billing, and one-off schemas.",
+          "An invoice stored in one company's ERP is only as trustworthy as that company's database. Auditors, tax authorities, and financiers had no way to check that an invoice was unchanged and agreed by both parties, and putting full invoices on a public chain would expose business data.",
         solution:
-          "Tenant-aware architecture, RBAC, subscription management, and a PostgreSQL model sized for scheduling, reporting, and analytics. Deployment is automated with Docker and CI/CD.",
+          "Seal invoices off-chain and register only a salted SHA-256 Merkle root on Ethereum (Sepolia). Supplier and buyer approvals are ordered and signed from their own wallets, including Safe{Wallet} multi-sig. Salted leaves allow selective disclosure: individual fields can be proven without revealing the rest.",
         outcome:
-          "A production SaaS surface: multiple organizations, role-based access, and operational tooling in one platform.",
+          "Third parties can attest invoices and verify selectively disclosed fields directly against the blockchain, independently of the ERP that issued them.",
         liveUrl: "",
         repoUrl: "",
         coverImage: "",
-        coverAccent: "#c9a36a",
+        coverAccent: "#4f8cff",
         gallery: "[]",
-        tags: JSON.stringify(["Laravel", "Next.js", "PostgreSQL", "Docker", "CI/CD"]),
+        tags: JSON.stringify(["Solidity", "Foundry", "EIP-712", "Safe{Wallet}", "Laravel", "Next.js"]),
         featured: true,
         published: true,
         sortOrder: 1,
+      },
+      {
+        slug: "mea-solutions",
+        title: "MEA Solutions",
+        subtitle: "A multi-tenant ERP platform serving 50+ isolated tenant environments.",
+        year: "2026",
+        role: "Full Stack Developer",
+        client: "Freelance",
+        category: "ERP",
+        summary:
+          "Inventory, CRM, Accounting, and POS in one multi-tenant ERP, with strict tenant isolation, 150+ standardized API endpoints, and a bilingual English/Arabic interface.",
+        description:
+          "MEA Solutions is a multi-tenant ERP covering Inventory, CRM, Accounting, and POS, serving 50+ isolated tenant environments.\n\nThe stack is Next.js, Laravel, PostgreSQL, Redis, and Docker, with tenant isolation enforced through stancl/tenancy and an interface built for both English and Arabic.",
+        challenge:
+          "Many businesses on one platform, each needing its own data boundary, across four large ERP modules and two languages with opposite reading directions.",
+        solution:
+          "Tenant isolation enforced across backend services with stancl/tenancy, shared backend patterns standardized across 150+ core API endpoints, bilingual interfaces with full right-to-left layout support, and containerized services deployed through automated CI/CD.",
+        outcome:
+          "A maintainable ERP that onboards new tenants into isolated environments and ships consistent, repeatable deployments.",
+        liveUrl: "",
+        repoUrl: "",
+        coverImage: "",
+        coverAccent: "#2dd4bf",
+        gallery: "[]",
+        tags: JSON.stringify(["Next.js", "Laravel", "PostgreSQL", "Redis", "Docker"]),
+        featured: true,
+        published: true,
+        sortOrder: 2,
+      },
+      {
+        slug: "binbothub",
+        title: "BinBotHub",
+        subtitle: "A modular business management SaaS with per-tenant features.",
+        year: "2025 — 2026",
+        role: "Full Stack Developer",
+        client: "Brain Solutions",
+        category: "SaaS",
+        summary:
+          "A modular SaaS engine with dynamic module activation, tenant isolation, RBAC, appointment scheduling, and bilingual React dashboards.",
+        description:
+          "BinBotHub is a modular business management SaaS: each tenant activates only the modules it needs, from one platform.\n\nThe stack is Next.js, Laravel, PostgreSQL, Redis, and Docker, with React dashboards built on React Query, MUI, and Recharts in Arabic and English with full RTL support.",
+        challenge:
+          "Different businesses needed different feature sets without forking the product, while sharing infrastructure securely and keeping busy scheduling endpoints fast.",
+        solution:
+          "A modular engine with dynamic per-tenant module activation, secured with tenant isolation, RBAC, Sanctum authentication, and audit logging. Appointment scheduling and front-desk tracking use time-slot booking and specialist availability, with Redis caching real-time slot checks to reduce database load.",
+        outcome:
+          "One SaaS that adapts per tenant, with Docker-based GitHub Actions pipelines bringing deployment time under 7 minutes.",
+        liveUrl: "",
+        repoUrl: "",
+        coverImage: "",
+        coverAccent: "#a78bfa",
+        gallery: "[]",
+        tags: JSON.stringify(["Laravel", "Next.js", "PostgreSQL", "Redis", "Docker"]),
+        featured: true,
+        published: true,
+        sortOrder: 3,
       },
       {
         slug: "offline-ai-task-manager",
@@ -172,7 +250,7 @@ async function main() {
         client: "Personal",
         category: "AI",
         summary:
-          "Task management with on-device inference — planning, summarization, chat, and code generation with no cloud dependency.",
+          "Task management with on-device inference: planning, summarization, chat, and code generation with no cloud dependency.",
         description:
           "An AI-powered task manager that never leaves the machine. Next.js and React on the surface; LocalAI, llama.cpp, and TinyLlama underneath, wrapped in Docker.\n\nThe API is OpenAI-compatible, so the product can speak a familiar protocol while the inference engine stays local.",
         challenge:
@@ -184,12 +262,40 @@ async function main() {
         liveUrl: "",
         repoUrl: "",
         coverImage: "",
-        coverAccent: "#7a8ca3",
+        coverAccent: "#f59e0b",
         gallery: "[]",
         tags: JSON.stringify(["Next.js", "Docker", "LocalAI", "llama.cpp", "TinyLlama"]),
         featured: true,
         published: true,
-        sortOrder: 2,
+        sortOrder: 4,
+      },
+      {
+        slug: "empowering-charity",
+        title: "Empowering Charity",
+        subtitle: "A decentralized platform for campaigns and transparent on-chain donations.",
+        year: "2023 — 2024",
+        role: "Full-stack & smart contracts",
+        client: "Bachelor's project · Lebanese University",
+        category: "Blockchain",
+        summary:
+          "Solidity campaigns with targets, deadlines, and status, donated in public on Ethereum and surfaced in React.",
+        description:
+          "My Bachelor's graduation project, Empowering Charity: Building a Decentralized Web3 Application with Blockchain Technology. People create campaigns and donate on-chain; smart contracts track donations, targets, deadlines, and campaign status.\n\nThe React client talks to Ethereum through Ethers.js and Thirdweb, with contracts developed and tested in Foundry.",
+        challenge:
+          "Donations needed to be verifiable, not just promised, including campaign goals and time bounds.",
+        solution:
+          "Solidity contracts for campaign lifecycle, wired to a React frontend with Ethers.js and Thirdweb.",
+        outcome:
+          "A public charity surface where giving is an on-chain event, not a private spreadsheet.",
+        liveUrl: "https://haidarsh.github.io/Empowering_Charity/",
+        repoUrl: "https://github.com/HaidarSh/Empowering_Charity",
+        coverImage: "",
+        coverAccent: "#4ade80",
+        gallery: "[]",
+        tags: JSON.stringify(["React", "Solidity", "Ethereum", "Ethers.js", "Foundry"]),
+        featured: false,
+        published: true,
+        sortOrder: 5,
       },
       {
         slug: "hope-stitch",
@@ -212,40 +318,12 @@ async function main() {
         liveUrl: "",
         repoUrl: "",
         coverImage: "",
-        coverAccent: "#b8734a",
+        coverAccent: "#f472b6",
         gallery: "[]",
         tags: JSON.stringify(["Next.js", "Laravel", "PostgreSQL", "REST APIs"]),
-        featured: true,
-        published: true,
-        sortOrder: 3,
-      },
-      {
-        slug: "empowering-charity",
-        title: "Empowering Charity",
-        subtitle: "A decentralized platform for campaigns and transparent on-chain donations.",
-        year: "2024",
-        role: "Full-stack & smart contracts",
-        client: "Open project",
-        category: "Web3",
-        summary:
-          "Solidity campaigns with targets, deadlines, and status — donated in public on Ethereum, surfaced in React.",
-        description:
-          "Empowering Charity lets people create campaigns and donate on-chain. Smart contracts track donations, targets, deadlines, and campaign status.\n\nThe React client talks to Ethereum through Ethers.js and Thirdweb, with contracts developed and tested in Foundry.",
-        challenge:
-          "Donations needed to be verifiable, not just promised — including campaign goals and time bounds.",
-        solution:
-          "Solidity contracts for campaign lifecycle, wired to a React frontend with Ethers.js and Thirdweb.",
-        outcome:
-          "A public charity surface where giving is an on-chain event, not a private spreadsheet.",
-        liveUrl: "https://haidarsh.github.io/Empowering_Charity/",
-        repoUrl: "https://github.com/HaidarSh/Empowering_Charity",
-        coverImage: "",
-        coverAccent: "#6e8b73",
-        gallery: "[]",
-        tags: JSON.stringify(["React", "Solidity", "Ethereum", "Ethers.js", "Foundry"]),
         featured: false,
         published: true,
-        sortOrder: 4,
+        sortOrder: 6,
       },
       {
         slug: "gym-management-system",
@@ -268,12 +346,12 @@ async function main() {
         liveUrl: "",
         repoUrl: "",
         coverImage: "",
-        coverAccent: "#8a6d42",
+        coverAccent: "#fb923c",
         gallery: "[]",
         tags: JSON.stringify(["PHP", "MySQL", "Laravel Eloquent", "JavaScript"]),
         featured: false,
         published: true,
-        sortOrder: 5,
+        sortOrder: 7,
       },
       {
         slug: "enterprise-active-directory",
@@ -296,12 +374,12 @@ async function main() {
         liveUrl: "",
         repoUrl: "",
         coverImage: "",
-        coverAccent: "#9a9388",
+        coverAccent: "#94a3b8",
         gallery: "[]",
         tags: JSON.stringify(["Ubuntu Server", "Samba", "LDAP", "Kerberos", "Active Directory"]),
         featured: false,
         published: true,
-        sortOrder: 6,
+        sortOrder: 8,
       },
     ],
   });

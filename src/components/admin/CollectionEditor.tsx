@@ -47,7 +47,7 @@ export function CollectionEditor({
   }
 
   return (
-    <section className="rounded-[1.4rem] border border-line p-6">
+    <section className="rounded-xl border border-line p-6">
       <h2 className="font-display text-2xl">{title}</h2>
       <form onSubmit={create} className="mt-5 grid gap-3 md:grid-cols-2">
         {fields.map((field) =>
@@ -77,16 +77,16 @@ export function CollectionEditor({
       {error ? <p className="mt-3 text-red-300">{error}</p> : null}
       <ul className="mt-6 space-y-3">
         {items.map((item) => (
-          <li key={String(item.id)} className="flex items-start justify-between gap-4 rounded-2xl bg-elevated/50 px-4 py-3">
+          <li key={String(item.id)} className="flex items-start justify-between gap-4 rounded-2xl bg-surface/50 px-4 py-3">
             <div>
-              <p className="text-ivory">
+              <p className="text-fg">
                 {String(item.name ?? item.title ?? item.author ?? item.company ?? item.role)}
               </p>
-              <p className="text-sm text-stone">
+              <p className="text-sm text-subtle">
                 {String(item.group ?? item.period ?? item.role ?? item.quote ?? "").slice(0, 120)}
               </p>
             </div>
-            <button type="button" onClick={() => remove(String(item.id))} className="text-xs uppercase tracking-[0.16em] text-stone hover:text-ivory">
+            <button type="button" onClick={() => remove(String(item.id))} className="text-xs uppercase tracking-[0.16em] text-subtle hover:text-fg">
               Remove
             </button>
           </li>

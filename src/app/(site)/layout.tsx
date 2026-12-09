@@ -12,7 +12,7 @@ export default async function SiteLayout({
 
   return (
     <>
-      <Nav name={profile?.name ?? "Haidar Shokor"} photoUrl={profile?.photoUrl} />
+      <Nav name={profile?.name ?? "Haidar Shokor"} />
       <div className="flex min-h-full flex-col">{children}</div>
       <Footer profile={profile} />
     </>

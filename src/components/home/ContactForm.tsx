@@ -35,25 +35,25 @@ export function ContactForm({ email }: { email: string }) {
       <input type="text" name="company" className="hidden" tabIndex={-1} autoComplete="off" />
       <div className="grid gap-5 md:grid-cols-2">
         <label className="block">
-          <span className="eyebrow mb-2 block">Name</span>
+          <span className="mb-2 block font-mono text-xs text-subtle">Name</span>
           <input required name="name" className="admin-input" placeholder="Your name" />
         </label>
         <label className="block">
-          <span className="eyebrow mb-2 block">Email</span>
-          <input required type="email" name="email" className="admin-input" placeholder="you@studio.com" />
+          <span className="mb-2 block font-mono text-xs text-subtle">Email</span>
+          <input required type="email" name="email" className="admin-input" placeholder="you@company.com" />
         </label>
       </div>
       <label className="block">
-        <span className="eyebrow mb-2 block">Subject</span>
-        <input name="subject" className="admin-input" placeholder="A new product, a rebuild, a collaboration" />
+        <span className="mb-2 block font-mono text-xs text-subtle">Subject</span>
+        <input name="subject" className="admin-input" placeholder="A new product, a rebuild, a role" />
       </label>
       <label className="block">
-        <span className="eyebrow mb-2 block">Message</span>
+        <span className="mb-2 block font-mono text-xs text-subtle">Message</span>
         <textarea
           required
           name="message"
           className="admin-textarea min-h-40"
-          placeholder="Tell me what you want to exist."
+          placeholder="What are you building, and how can I help?"
         />
       </label>
       <div className="flex flex-wrap items-center gap-4">
@@ -64,12 +64,12 @@ export function ContactForm({ email }: { email: string }) {
         >
           {status === "sending" ? "Sending" : "Send message"}
         </button>
-        <a href={`mailto:${email}`} className="eyebrow link-fade">
+        <a href={`mailto:${email}`} className="link-fade font-mono text-xs text-subtle">
           or email directly
         </a>
       </div>
       {status === "sent" ? (
-        <p className="text-gold">Received. I&apos;ll write back soon.</p>
+        <p className="text-sm text-ok">Message received. I&apos;ll get back to you soon.</p>
       ) : null}
       {status === "error" ? <p className="text-red-300">{error}</p> : null}
     </form>

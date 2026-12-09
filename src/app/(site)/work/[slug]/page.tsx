@@ -29,18 +29,29 @@ export default async function CaseStudyPage({
   const index = projects.findIndex((item) => item.slug === project.slug);
   const next = projects[(index + 1) % projects.length];
 
+  const sections = [
+    ["challenge", project.challenge],
+    ["approach", project.solution],
+    ["outcome", project.outcome],
+  ].filter((entry): entry is [string, string] => Boolean(entry[1]));
+
   return (
-    <main className="pt-28">
-      <header className="mx-auto max-w-[1600px] px-5 md:px-10">
-        <p className="eyebrow mb-6">
-          {project.year} / {project.category} / {project.role}
+    <main className="pt-28 md:pt-36">
+      <header className="mx-auto max-w-[1200px] px-5 md:px-8">
+        <Link href="/work" className="link-fade font-mono text-xs text-subtle">
+          ← all projects
+        </Link>
+        <p className="mt-8 font-mono text-xs text-subtle">
+          <span className="text-accent">{project.category}</span> · {project.year} · {project.role}
         </p>
-        <h1 className="display-title max-w-5xl text-[14vw] text-ivory md:text-[7vw]">{project.title}</h1>
-        <p className="mt-8 max-w-3xl text-xl text-ivory-dim md:text-2xl">{project.subtitle}</p>
+        <h1 className="display-title mt-3 max-w-[22ch] text-4xl md:text-6xl">{project.title}</h1>
+        <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-muted md:text-xl">
+          {project.subtitle}
+        </p>
       </header>
 
-      <div className="mx-auto mt-12 max-w-[1600px] px-5 md:px-10">
-        <div className="relative aspect-16/8 overflow-hidden rounded-[1.8rem]">
+      <div className="mx-auto mt-10 max-w-[1200px] px-5 md:px-8">
+        <div className="relative aspect-16/7 overflow-hidden rounded-xl border border-line">
           <ProjectCover
             title={project.title}
             accent={project.coverAccent}
@@ -50,80 +61,84 @@ export default async function CaseStudyPage({
         </div>
       </div>
 
-      <section className="mx-auto grid max-w-[1600px] gap-10 px-5 py-16 md:grid-cols-12 md:px-10">
-        <dl className="grid gap-6 text-sm md:col-span-4">
-          <div>
-            <dt className="eyebrow">Client</dt>
-            <dd className="mt-2">{project.client || "Confidential"}</dd>
-          </div>
-          <div>
-            <dt className="eyebrow">Role</dt>
-            <dd className="mt-2">{project.role}</dd>
-          </div>
-          <div>
-            <dt className="eyebrow">Stack</dt>
-            <dd className="mt-2 flex flex-wrap gap-2">
-              {project.tags.map((tag) => (
-                <span key={tag} className="rounded-full border border-line px-3 py-1 text-xs text-stone">
-                  {tag}
-                </span>
-              ))}
-            </dd>
-          </div>
-          <div className="flex gap-4">
-            {project.liveUrl ? (
-              <a href={project.liveUrl} className="link-fade" target="_blank" rel="noreferrer">
-                Live
-              </a>
-            ) : null}
-            {project.repoUrl ? (
-              <a href={project.repoUrl} className="link-fade" target="_blank" rel="noreferrer">
-                Code
-              </a>
-            ) : null}
-          </div>
-        </dl>
-        <div className="md:col-span-8">
-          <p className="text-xl leading-relaxed text-ivory-dim whitespace-pre-line">{project.summary}</p>
-          <p className="mt-8 whitespace-pre-line leading-relaxed text-ivory-dim">{project.description}</p>
+      <section className="mx-auto grid max-w-[1200px] gap-10 px-5 py-14 md:px-8 lg:grid-cols-12">
+        <div className="lg:col-span-8">
+          <p className="text-lg leading-relaxed text-fg">{project.summary}</p>
+          <p className="mt-6 whitespace-pre-line leading-relaxed text-muted">{project.description}</p>
         </div>
+        <aside className="lg:col-span-4">
+          <dl className="card divide-y divide-line text-sm">
+            <div className="p-5">
+              <dt className="eyebrow">Context</dt>
+              <dd className="mt-2 text-fg">{project.client || "Confidential"}</dd>
+            </div>
+            <div className="p-5">
+              <dt className="eyebrow">Role</dt>
+              <dd className="mt-2 text-fg">{project.role}</dd>
+            </div>
+            <div className="p-5">
+              <dt className="eyebrow">Stack</dt>
+              <dd className="mt-3 flex flex-wrap gap-1.5">
+                {project.tags.map((tag) => (
+                  <span key={tag} className="chip">
+                    {tag}
+                  </span>
+                ))}
+              </dd>
+            </div>
+            {project.liveUrl || project.repoUrl ? (
+              <div className="flex flex-wrap gap-2 p-5">
+                {project.liveUrl ? (
+                  <a href={project.liveUrl} className="btn-solid" target="_blank" rel="noreferrer">
+                    Live demo ↗
+                  </a>
+                ) : null}
+                {project.repoUrl ? (
+                  <a href={project.repoUrl} className="btn-ghost" target="_blank" rel="noreferrer">
+                    Source ↗
+                  </a>
+                ) : null}
+              </div>
+            ) : null}
+          </dl>
+        </aside>
       </section>
 
-      <section className="mx-auto grid max-w-[1600px] gap-8 px-5 pb-20 md:grid-cols-3 md:px-10">
-        {[
-          ["Challenge", project.challenge],
-          ["Approach", project.solution],
-          ["Outcome", project.outcome],
-        ].map(([label, body]) =>
-          body ? (
-            <article key={label} className="rounded-[1.4rem] border border-line p-8">
-              <p className="eyebrow mb-4">{label}</p>
-              <p className="text-ivory-dim whitespace-pre-line">{body}</p>
+      {sections.length ? (
+        <section className="mx-auto grid max-w-[1200px] gap-4 px-5 pb-16 md:grid-cols-3 md:px-8">
+          {sections.map(([label, body], i) => (
+            <article key={label} className="card p-6">
+              <p className="font-mono text-xs text-subtle">
+                <span className="text-accent">{String(i + 1).padStart(2, "0")}</span> {label}
+              </p>
+              <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-muted">{body}</p>
             </article>
-          ) : null,
-        )}
-      </section>
+          ))}
+        </section>
+      ) : null}
 
       {project.gallery.length ? (
-        <section className="mx-auto grid max-w-[1600px] gap-6 px-5 pb-20 md:grid-cols-2 md:px-10">
+        <section className="mx-auto grid max-w-[1200px] gap-4 px-5 pb-16 md:grid-cols-2 md:px-8">
           {project.gallery.map((src) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={src} src={src} alt="" className="w-full rounded-[1.4rem] object-cover" />
+            <img key={src} src={src} alt="" className="w-full rounded-xl border border-line object-cover" />
           ))}
         </section>
       ) : null}
 
       {next && next.slug !== project.slug ? (
-        <section className="border-t border-line">
+        <section className="mx-auto max-w-[1200px] px-5 pb-8 md:px-8">
           <Link
             href={`/work/${next.slug}`}
-            className="group mx-auto flex max-w-[1600px] items-center justify-between px-5 py-16 transition-colors md:px-10 hover:bg-elevated/30"
+            className="card card-hover group flex items-center justify-between gap-6 p-6 md:p-8"
           >
             <div>
-              <p className="eyebrow mb-3">Next project</p>
-              <p className="font-display text-4xl transition-colors md:text-6xl group-hover:text-gold">{next.title}</p>
+              <p className="eyebrow mb-2">Next project</p>
+              <p className="text-2xl font-semibold tracking-tight text-white transition-colors group-hover:text-accent md:text-3xl">
+                {next.title}
+              </p>
             </div>
-            <span className="eyebrow text-gold">Open →</span>
+            <span className="font-mono text-sm text-subtle transition-colors group-hover:text-accent">→</span>
           </Link>
         </section>
       ) : null}

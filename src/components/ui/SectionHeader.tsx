@@ -1,17 +1,17 @@
 export function SectionHeader({
-  index,
+  label,
   title,
   action,
 }: {
-  index: string;
+  label: string;
   title: string;
   action?: React.ReactNode;
 }) {
   return (
-    <div className="mb-10 flex items-end justify-between gap-6 border-b border-line pb-5">
+    <div className="mb-8 flex items-end justify-between gap-6">
       <div>
-        <p className="eyebrow mb-3">{index}</p>
-        <h2 className="font-display text-4xl tracking-tight text-ivory md:text-5xl">{title}</h2>
+        <p className="code-label mb-3">{label}</p>
+        <h2 className="font-display text-3xl md:text-4xl">{title}</h2>
       </div>
       {action}
     </div>

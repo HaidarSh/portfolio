@@ -1,6 +1,10 @@
 import type { ReactNode } from "react";
 import { AdminNav } from "@/components/admin/AdminNav";
 
+// Admin pages read live data (messages, drafts), so render them on every request
+// instead of freezing them at build time.
+export const dynamic = "force-dynamic";
+
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col md:flex-row">

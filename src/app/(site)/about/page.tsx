@@ -1,88 +1,93 @@
 import { getSiteBundle } from "@/lib/queries";
 import { Portrait } from "@/components/ui/Portrait";
+import { SkillGroups } from "@/components/ui/SkillGroups";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 
 export const metadata = { title: "About" };
+
+const education = [
+  {
+    degree: "Master's in Business Administration, Management Information Systems",
+    school: "Lebanese University, Faculty of Economics and Business Administration",
+    period: "2024 — 2026",
+    workLabel: "thesis",
+    work: "Blockchain-Based Multi-Party Invoice Verification Framework for ERP Systems",
+  },
+  {
+    degree: "Bachelor of Business Administration, Management Information Systems",
+    school: "Lebanese University, Faculty of Economics and Business Administration",
+    period: "2021 — 2024",
+    workLabel: "graduation project",
+    work: "Empowering Charity: Building a Decentralized Web3 Application with Blockchain Technology",
+  },
+];
 
 export default async function AboutPage() {
   const site = await getSiteBundle();
   const profile = site.profile;
 
+  const facts = [
+    ["Location", profile?.location],
+    ["Availability", profile?.availability],
+    ["Experience", `${profile?.yearsExperience ?? 0}+ years`],
+  ];
+
   return (
-    <main className="pt-32">
-      <section className="mx-auto max-w-[1600px] px-5 pb-20 md:px-10">
-        <p className="eyebrow mb-6">Biography</p>
-        <h1 className="display-title text-[16vw] text-ivory md:text-[8vw]">About</h1>
-        <div className="mt-10 grid items-start gap-10 lg:grid-cols-12">
+    <main className="pt-32 md:pt-40">
+      <section className="mx-auto max-w-[1200px] px-5 pb-16 md:px-8">
+        <p className="code-label mb-4">about</p>
+        <div className="grid items-start gap-10 lg:grid-cols-12">
+          <div className={profile?.photoUrl ? "lg:col-span-8" : "lg:col-span-12"}>
+            <h1 className="display-title max-w-[30ch] text-2xl leading-snug md:text-4xl md:leading-tight">{profile?.bio}</h1>
+            <p className="mt-8 max-w-[65ch] whitespace-pre-line text-base leading-relaxed text-muted md:text-lg">
+              {profile?.longBio}
+            </p>
+            {profile?.resumeUrl ? (
+              <a href={profile.resumeUrl} className="btn-solid mt-8" target="_blank" rel="noreferrer">
+                Download CV
+              </a>
+            ) : null}
+          </div>
           {profile?.photoUrl ? (
             <Portrait
               src={profile.photoUrl}
               alt={profile.name}
-              className="aspect-3/4 h-auto w-full max-w-sm rounded-[1.8rem] lg:col-span-4 lg:max-w-none"
+              className="aspect-4/5 h-auto w-full max-w-xs rounded-xl lg:col-span-4 lg:ml-auto"
             />
           ) : null}
-          <div className={profile?.photoUrl ? "lg:col-span-8" : "lg:col-span-12"}>
-            <p className="max-w-3xl font-display text-3xl leading-snug md:text-5xl">
-              {profile?.bio}
-            </p>
-            <p className="mt-10 max-w-3xl whitespace-pre-line text-lg leading-relaxed text-ivory-dim">
-              {profile?.longBio}
-            </p>
-          </div>
         </div>
+
+        <dl className="mt-14 grid gap-px overflow-hidden rounded-[10px] border border-line bg-line md:grid-cols-3">
+          {facts.map(([label, value]) => (
+            <div key={label} className="bg-panel p-5">
+              <dt className="eyebrow">{label}</dt>
+              <dd className="mt-2 text-lg font-medium text-white">{value}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
-      <section className="mx-auto max-w-[1600px] px-5 pb-20 md:px-10">
-        <p className="eyebrow mb-10">Education</p>
-        <div className="grid gap-8 md:grid-cols-2">
-          {[
-            {
-              degree: "Master of Business Administration (MBA), Management Information Systems",
-              school: "Lebanese University",
-              period: "2024 — Present",
-            },
-            {
-              degree: "Bachelor of Business Administration, Management Information Systems",
-              school: "Lebanese University",
-              period: "2021 — 2024",
-            },
-          ].map((item) => (
-            <article key={item.period} className="rounded-[1.4rem] border border-line p-8 transition duration-500 hover:border-gold/40 hover:bg-elevated/40">
-              <p className="eyebrow mb-4">{item.period}</p>
-              <h2 className="font-display text-2xl tracking-tight md:text-3xl">{item.degree}</h2>
-              <p className="mt-3 text-gold">{item.school}</p>
+      <section className="mx-auto max-w-[1200px] px-5 py-16 md:px-8">
+        <SectionHeader label="education" title="Education" />
+        <div className="grid gap-4 md:grid-cols-2">
+          {education.map((item) => (
+            <article key={item.period} className="card p-6">
+              <p className="font-mono text-xs text-subtle">{item.period}</p>
+              <h2 className="mt-3 text-lg font-semibold tracking-tight text-white">{item.degree}</h2>
+              <p className="mt-1 text-sm text-accent">{item.school}</p>
+              <div className="mt-5 border-t border-line pt-4">
+                <p className="code-label mb-1.5">{item.workLabel}</p>
+                <p className="text-sm leading-relaxed text-muted">{item.work}</p>
+              </div>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-[1600px] gap-px overflow-hidden border-y border-line bg-line px-0 md:grid-cols-3">
-        {[
-          ["Location", profile?.location],
-          ["Availability", profile?.availability],
-          ["Experience", `${profile?.yearsExperience ?? 0}+ years`],
-        ].map(([label, value]) => (
-          <div key={label} className="bg-void px-5 py-10 md:px-10">
-            <p className="eyebrow mb-3">{label}</p>
-            <p className="font-display text-3xl">{value}</p>
-          </div>
-        ))}
-      </section>
-
-      <section className="mx-auto max-w-[1600px] px-5 py-20 md:px-10">
-        <p className="eyebrow mb-10">Stack</p>
-        <div className="grid gap-10 md:grid-cols-4">
-          {Array.from(new Set(site.skills.map((skill) => skill.group))).map((group) => (
-            <div key={group}>
-              <p className="mb-4 text-gold">{group}</p>
-              <ul className="space-y-2 text-ivory-dim">
-                {site.skills
-                  .filter((skill) => skill.group === group)
-                  .map((skill) => (
-                    <li key={skill.id}>{skill.name}</li>
-                  ))}
-              </ul>
-            </div>
-          ))}
+      <section className="mx-auto max-w-[1200px] px-5 py-16 md:px-8">
+        <SectionHeader label="stack" title="Tools & skills" />
+        <div className="card p-6">
+          <SkillGroups skills={site.skills} />
         </div>
       </section>
     </main>
