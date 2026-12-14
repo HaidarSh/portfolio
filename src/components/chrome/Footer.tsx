@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { assetUrl } from "@/lib/site";
 import type { Profile } from "@prisma/client";
 
 export function Footer({ profile }: { profile: Profile | null }) {
@@ -19,7 +20,7 @@ export function Footer({ profile }: { profile: Profile | null }) {
               Get in touch
             </Link>
             {profile?.resumeUrl ? (
-              <a href={profile.resumeUrl} className="btn-ghost" target="_blank" rel="noreferrer">
+              <a href={assetUrl(profile.resumeUrl)} className="btn-ghost" target="_blank" rel="noreferrer">
                 Download CV
               </a>
             ) : null}

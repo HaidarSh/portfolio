@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { CoverArt } from "@/components/ui/CoverArt";
+import { assetUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export function ProjectCover({
@@ -17,7 +18,7 @@ export function ProjectCover({
     return (
       <div className={cn("relative overflow-hidden bg-panel", className)}>
         <Image
-          src={image}
+          src={assetUrl(image)}
           alt={title}
           fill
           className="cover-zoom object-cover"

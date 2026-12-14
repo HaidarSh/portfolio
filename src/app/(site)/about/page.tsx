@@ -1,4 +1,5 @@
 import { getSiteBundle } from "@/lib/queries";
+import { assetUrl } from "@/lib/site";
 import { Portrait } from "@/components/ui/Portrait";
 import { SkillGroups } from "@/components/ui/SkillGroups";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -43,7 +44,7 @@ export default async function AboutPage() {
               {profile?.longBio}
             </p>
             {profile?.resumeUrl ? (
-              <a href={profile.resumeUrl} className="btn-solid mt-8" target="_blank" rel="noreferrer">
+              <a href={assetUrl(profile.resumeUrl)} className="btn-solid mt-8" target="_blank" rel="noreferrer">
                 Download CV
               </a>
             ) : null}

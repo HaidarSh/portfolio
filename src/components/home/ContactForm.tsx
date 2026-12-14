@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { apiUrl } from "@/lib/site";
 
 export function ContactForm({ email }: { email: string }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -13,11 +14,18 @@ export function ContactForm({ email }: { email: string }) {
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
 
-    const response = await fetch("/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    });
+    let response: Response;
+    try {
+      response = await fetch(`${apiUrl}/api/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+    } catch {
+      setError("Couldn't reach the server. Try email instead.");
+      setStatus("error");
+      return;
+    }
 
     if (!response.ok) {
       const payload = await response.json().catch(() => ({}));

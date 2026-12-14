@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { contentChanged } from "@/lib/publish";
 import { prisma } from "@/lib/db";
 import {
   experienceSchema,
@@ -11,8 +11,7 @@ import {
 type RouteContext = { params: Promise<{ collection: string; id: string }> };
 
 function revalidate() {
-  revalidatePath("/");
-  revalidatePath("/about");
+  contentChanged("/about");
 }
 
 export async function PUT(request: Request, context: RouteContext) {

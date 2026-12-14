@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { assetUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export function Portrait({
@@ -15,7 +16,7 @@ export function Portrait({
   return (
     <div className={cn("relative overflow-hidden border border-line bg-surface", className)}>
       <Image
-        src={src}
+        src={assetUrl(src)}
         alt={alt}
         fill
         priority={priority}

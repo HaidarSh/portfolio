@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { contentChanged } from "@/lib/publish";
 import { prisma } from "@/lib/db";
 import { projectSchema } from "@/lib/validators";
 import { serializeProject } from "@/lib/queries";
@@ -59,10 +59,7 @@ export async function PUT(request: Request, context: RouteContext) {
     },
   });
 
-  revalidatePath("/");
-  revalidatePath("/work");
-  revalidatePath(`/work/${existing.slug}`);
-  revalidatePath(`/work/${project.slug}`);
+  contentChanged("/work", `/work/${existing.slug}`, `/work/${project.slug}`);
 
   return NextResponse.json(serializeProject(project));
 }
@@ -73,9 +70,7 @@ export async function DELETE(_request: Request, context: RouteContext) {
   if (!existing) return NextResponse.json({ error: "Not found" }, { status: 404 });
 
   await prisma.project.delete({ where: { id } });
-  revalidatePath("/");
-  revalidatePath("/work");
-  revalidatePath(`/work/${existing.slug}`);
+  contentChanged("/work", `/work/${existing.slug}`);
 
   return NextResponse.json({ ok: true });
 }

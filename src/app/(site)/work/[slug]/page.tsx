@@ -2,6 +2,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProjectCover } from "@/components/ui/ProjectCover";
 import { getProjectBySlug, getPublishedProjects } from "@/lib/queries";
+import { assetUrl } from "@/lib/site";
+
+export async function generateStaticParams() {
+  const projects = await getPublishedProjects();
+  return projects.map((project) => ({ slug: project.slug }));
+}
 
 export async function generateMetadata({
   params,
@@ -121,7 +127,7 @@ export default async function CaseStudyPage({
         <section className="mx-auto grid max-w-[1200px] gap-4 px-5 pb-16 md:grid-cols-2 md:px-8">
           {project.gallery.map((src) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={src} src={src} alt="" className="w-full rounded-xl border border-line object-cover" />
+            <img key={src} src={assetUrl(src)} alt="" className="w-full rounded-xl border border-line object-cover" />
           ))}
         </section>
       ) : null}

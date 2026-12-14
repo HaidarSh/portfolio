@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { contentChanged } from "@/lib/publish";
 import { prisma } from "@/lib/db";
 import { profileSchema } from "@/lib/validators";
 
@@ -21,9 +21,7 @@ export async function PUT(request: Request) {
     create: { id: "main", ...parsed.data },
   });
 
-  revalidatePath("/");
-  revalidatePath("/about");
-  revalidatePath("/contact");
+  contentChanged("/about", "/contact", "/work");
 
   return NextResponse.json(profile);
 }

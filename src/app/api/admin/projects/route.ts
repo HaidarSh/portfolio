@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { contentChanged } from "@/lib/publish";
 import { prisma } from "@/lib/db";
 import { projectSchema } from "@/lib/validators";
 import { serializeProject } from "@/lib/queries";
@@ -52,9 +52,7 @@ export async function POST(request: Request) {
     },
   });
 
-  revalidatePath("/");
-  revalidatePath("/work");
-  revalidatePath(`/work/${project.slug}`);
+  contentChanged("/work", `/work/${project.slug}`);
 
   return NextResponse.json(serializeProject(project), { status: 201 });
 }

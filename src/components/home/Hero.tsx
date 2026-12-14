@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { assetUrl } from "@/lib/site";
 import type { Profile } from "@prisma/client";
 import { Reveal } from "@/components/ui/Reveal";
 import { Portrait } from "@/components/ui/Portrait";
@@ -61,7 +62,7 @@ export function Hero({
                   View work
                 </Link>
                 {profile.resumeUrl ? (
-                  <a href={profile.resumeUrl} className="btn-ghost" target="_blank" rel="noreferrer">
+                  <a href={assetUrl(profile.resumeUrl)} className="btn-ghost" target="_blank" rel="noreferrer">
                     Download CV
                   </a>
                 ) : null}
@@ -81,10 +82,9 @@ export function Hero({
                   priority
                   className="aspect-4/5 w-full rounded-xl"
                 />
-                <figcaption className="mt-3 flex items-center justify-between font-mono text-[0.6875rem] text-subtle">
-                  <span>{profile.name.toLowerCase().replace(/\s+/g, "_")}.jpg</span>
-                  <span>{profile.location}</span>
-                </figcaption>
+                {profile.location ? (
+                  <figcaption className="mt-3 font-mono text-[0.6875rem] text-subtle">{profile.location}</figcaption>
+                ) : null}
               </figure>
             </Reveal>
           ) : null}

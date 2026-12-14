@@ -1,0 +1,88 @@
+# Builds the public pages as a static site and publishes them to GitHub Pages.
+# Content is fetched at build time from the Vercel backend (/api/site).
+#
+# Runs when:
+# - code is pushed to main
+# - content is saved in /admin (Vercel sends a "content-updated" repository_dispatch)
+# - you click "Run workflow" in the Actions tab
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [content-updated]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Several saves in a row: only the newest build matters.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  # The Vercel backend. Override with a repository variable named API_URL.
+  API_URL: ${{ vars.API_URL || 'https://portfolio-rouge-seven-47.vercel.app' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - run: pnpm install --frozen-lockfile
+
+      # API routes, /admin and the proxy need a server. They stay on Vercel.
+      - name: Remove server-only routes
+        run: rm -rf src/app/api src/app/admin src/proxy.ts
+
+      # On a push to main, Vercel deploys at the same time. Wait for the backend to answer.
+      - name: Wait for the Vercel API
+        run: |
+          for i in $(seq 1 40); do
+            if curl -fsS -o /dev/null "$API_URL/api/site"; then exit 0; fi
+            echo "API not ready yet ($i/40), retrying in 15s"
+            sleep 15
+          done
+          echo "::error::$API_URL/api/site did not respond. Is the Vercel deployment up?"
+          exit 1
+
+      - name: Build static site
+        run: pnpm exec next build
+        env:
+          PAGES_BUILD: "1"
+          CONTENT_API_URL: ${{ env.API_URL }}
+          NEXT_PUBLIC_API_URL: ${{ env.API_URL }}
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+
+      # Without this, GitHub Pages ignores the _next folder.
+      - run: touch out/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
