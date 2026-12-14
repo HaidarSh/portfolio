@@ -11,7 +11,7 @@ export function Services({ services }: { services: Service[] }) {
           <Reveal key={service.id} delay={index * 0.05}>
             <article className="card card-hover h-full p-6">
               <p className="font-mono text-xs text-accent">{service.indexLabel}</p>
-              <h3 className="mt-4 text-lg font-semibold tracking-tight text-white">{service.title}</h3>
+              <h3 className="mt-4 text-lg font-semibold tracking-tight text-heading">{service.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{service.description}</p>
             </article>
           </Reveal>

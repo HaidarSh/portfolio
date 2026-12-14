@@ -134,7 +134,7 @@ export default async function CaseStudyPage({
           >
             <div>
               <p className="eyebrow mb-2">Next project</p>
-              <p className="text-2xl font-semibold tracking-tight text-white transition-colors group-hover:text-accent md:text-3xl">
+              <p className="text-2xl font-semibold tracking-tight text-heading transition-colors group-hover:text-accent md:text-3xl">
                 {next.title}
               </p>
             </div>

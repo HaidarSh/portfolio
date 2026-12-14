@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
   { href: "/work", label: "Work" },
@@ -43,7 +44,7 @@ export function Nav({ name }: { name: string }) {
       )}
     >
       <div className="mx-auto flex max-w-[1200px] items-center justify-between px-5 py-4 md:px-8">
-        <Link href="/" className="font-mono text-sm text-white">
+        <Link href="/" className="font-mono text-sm text-heading">
           {first}
           {last ? <span className="text-accent">.{last}</span> : null}
         </Link>
@@ -54,24 +55,28 @@ export function Nav({ name }: { name: string }) {
               key={link.href}
               href={link.href}
               data-active={isActive(link.href)}
-              className={cn("nav-link", isActive(link.href) ? "text-white" : "text-muted")}
+              className={cn("nav-link", isActive(link.href) ? "text-heading" : "text-muted")}
             >
               {link.label}
             </Link>
           ))}
+          <ThemeToggle />
           <Link href="/contact" className="btn-solid px-3.5! py-1.5! text-[0.8125rem]!">
             Get in touch
           </Link>
         </nav>
 
-        <button
-          type="button"
-          className="font-mono text-xs text-muted md:hidden"
-          onClick={() => setOpen((value) => !value)}
-          aria-expanded={open}
-        >
-          {open ? "close" : "menu"}
-        </button>
+        <div className="flex items-center gap-4 md:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            className="font-mono text-xs text-muted"
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+          >
+            {open ? "close" : "menu"}
+          </button>
+        </div>
       </div>
 
       {open ? (
@@ -81,7 +86,7 @@ export function Nav({ name }: { name: string }) {
               <Link
                 key={link.href}
                 href={link.href}
-                className={cn("text-2xl font-semibold", isActive(link.href) ? "text-accent" : "text-white")}
+                className={cn("text-2xl font-semibold", isActive(link.href) ? "text-accent" : "text-heading")}
               >
                 {link.label}
               </Link>

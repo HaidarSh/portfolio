@@ -30,7 +30,7 @@ export function CoverArt({
       <div
         className="cover-zoom absolute inset-0"
         style={{
-          backgroundImage: `radial-gradient(circle at 78% 40%, ${accent}2e, transparent 55%), linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)`,
+          backgroundImage: `radial-gradient(circle at 78% 40%, ${accent}2e, transparent 55%), linear-gradient(to right, var(--color-grid) 1px, transparent 1px), linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px)`,
           backgroundSize: "100% 100%, 32px 32px, 32px 32px",
         }}
       />
@@ -58,7 +58,7 @@ export function CoverArt({
         {nodes.map((node, index) => (
           <g key={`n-${index}`}>
             <circle cx={node.x} cy={node.y} r={node.r * 2.2} fill={accent} opacity="0.08" />
-            <circle cx={node.x} cy={node.y} r={node.r} fill="#0a0b0d" stroke={accent} strokeWidth="0.35" />
+            <circle cx={node.x} cy={node.y} r={node.r} style={{ fill: "var(--color-bg)" }} stroke={accent} strokeWidth="0.35" />
           </g>
         ))}
       </svg>
