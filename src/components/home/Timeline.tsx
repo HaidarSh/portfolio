@@ -20,7 +20,7 @@ export function Timeline({ experiences }: { experiences: Experience[] }) {
               <div className="grid gap-3 md:grid-cols-12">
                 <p className="font-mono text-xs text-subtle md:col-span-3 md:pt-1">{item.period}</p>
                 <div className="md:col-span-9">
-                  <h3 className="text-lg font-semibold tracking-tight text-white">
+                  <h3 className="text-lg font-semibold tracking-tight text-heading">
                     {item.role} <span className="font-normal text-accent">@ {item.company}</span>
                   </h3>
                   <p className="mt-2 max-w-[70ch] text-sm leading-relaxed text-muted">{item.description}</p>

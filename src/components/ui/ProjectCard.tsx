@@ -30,7 +30,7 @@ export function ProjectCard({
         </span>
         <span>{project.year}</span>
       </div>
-      <h3 className="mt-5 text-lg font-semibold tracking-tight text-white transition-colors group-hover:text-accent">
+      <h3 className="mt-5 text-lg font-semibold tracking-tight text-heading transition-colors group-hover:text-accent">
         {project.title}
       </h3>
       <p className="mt-2 mb-6 text-sm leading-relaxed text-muted">{project.summary}</p>

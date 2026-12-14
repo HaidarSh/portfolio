@@ -95,7 +95,7 @@ export function Hero({
             {stats.map(([label, value]) => (
               <div key={label} className="bg-panel p-5">
                 <dt className="eyebrow">{label}</dt>
-                <dd className="mt-2 text-lg font-medium text-white md:text-xl">{value}</dd>
+                <dd className="mt-2 text-lg font-medium text-heading md:text-xl">{value}</dd>
               </div>
             ))}
           </dl>

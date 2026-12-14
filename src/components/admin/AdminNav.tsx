@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { ThemeToggle } from "@/components/chrome/ThemeToggle";
 
 const links = [
   { href: "/admin", label: "Overview" },
@@ -45,9 +46,12 @@ export function AdminNav() {
           ))}
         </nav>
       </div>
-      <button type="button" onClick={logout} className="mt-8 text-left text-xs tracking-[0.18em] text-subtle uppercase hover:text-fg">
-        Sign out
-      </button>
+      <div className="mt-8 flex items-center justify-between gap-4">
+        <button type="button" onClick={logout} className="text-left text-xs tracking-[0.18em] text-subtle uppercase hover:text-fg">
+          Sign out
+        </button>
+        <ThemeToggle />
+      </div>
     </aside>
   );
 }

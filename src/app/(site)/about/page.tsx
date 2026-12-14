@@ -61,7 +61,7 @@ export default async function AboutPage() {
           {facts.map(([label, value]) => (
             <div key={label} className="bg-panel p-5">
               <dt className="eyebrow">{label}</dt>
-              <dd className="mt-2 text-lg font-medium text-white">{value}</dd>
+              <dd className="mt-2 text-lg font-medium text-heading">{value}</dd>
             </div>
           ))}
         </dl>
@@ -73,7 +73,7 @@ export default async function AboutPage() {
           {education.map((item) => (
             <article key={item.period} className="card p-6">
               <p className="font-mono text-xs text-subtle">{item.period}</p>
-              <h2 className="mt-3 text-lg font-semibold tracking-tight text-white">{item.degree}</h2>
+              <h2 className="mt-3 text-lg font-semibold tracking-tight text-heading">{item.degree}</h2>
               <p className="mt-1 text-sm text-accent">{item.school}</p>
               <div className="mt-5 border-t border-line pt-4">
                 <p className="code-label mb-1.5">{item.workLabel}</p>

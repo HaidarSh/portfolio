@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { ScrollProgress } from "@/components/chrome/ScrollProgress";
 import { SmoothScroll } from "@/components/chrome/SmoothScroll";
+import { themeScript } from "@/components/chrome/ThemeToggle";
 import { getProfile } from "@/lib/queries";
 import "./globals.css";
 
@@ -43,7 +44,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="en"
       className={`${inter.variable} ${jetbrains.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-full bg-bg text-fg">
         <ScrollProgress />
         <SmoothScroll />
