@@ -29,11 +29,11 @@ export function Hero({
   ];
 
   return (
-    <section className="relative isolate overflow-hidden pt-32 pb-16 md:pt-40 md:pb-20">
+    <section className="relative isolate overflow-hidden pt-28 pb-16 md:pt-40 md:pb-20">
       <div className="grid-bg -z-10" />
       <div className="glow -top-60 -left-60 -z-10" />
       <div className="mx-auto max-w-[1200px] px-5 md:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-8">
             <Reveal>
               <span className="status-pill">
@@ -74,8 +74,9 @@ export function Hero({
           </div>
 
           {profile.photoUrl ? (
-            <Reveal delay={0.2} className="lg:col-span-4">
-              <figure className="mx-auto w-56 md:w-64 lg:ml-auto lg:w-full lg:max-w-xs">
+            // Below lg the photo comes first, so it's visible on the first screen on phones.
+            <Reveal delay={0.05} className="order-first lg:order-none lg:col-span-4">
+              <figure className="w-36 sm:w-44 md:w-52 lg:ml-auto lg:w-full lg:max-w-xs">
                 <Portrait
                   src={profile.photoUrl}
                   alt={profile.name}
@@ -83,7 +84,7 @@ export function Hero({
                   className="aspect-4/5 w-full rounded-xl"
                 />
                 {profile.location ? (
-                  <figcaption className="mt-3 font-mono text-[0.6875rem] text-subtle">{profile.location}</figcaption>
+                  <figcaption className="mt-3 hidden font-mono text-[0.6875rem] text-subtle lg:block">{profile.location}</figcaption>
                 ) : null}
               </figure>
             </Reveal>
