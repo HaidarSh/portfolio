@@ -88,8 +88,7 @@ async function loadSiteBundleFromDb() {
     ]);
 
   return {
-    // The phone number is never shown on the site, so keep it out of the public API.
-    profile: profile ? { ...profile, phone: null } : null,
+    profile,
     projects,
     featured: projects.filter((project) => project.featured),
     skills,
